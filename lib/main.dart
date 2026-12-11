@@ -94,8 +94,9 @@ class _PostListScreenState extends State<PostListScreen> {
       body: FutureBuilder<List<Post>>(
         future: _futurePosts, // ✔ משתמשים ב-Future השמור – build לא יוצר בקשה חדשה
         builder: (context, snapshot) {
-          // ✔ מצב 1: טעינה
-          if (snapshot.connectionState == ConnectionState.waiting) {
+          // ✔ מצב 1: טעינה – ספינר רק כשאין עדיין נתונים
+          // ✔ ב-pull-to-refresh הרשימה הישנה נשארת והחץ של RefreshIndicator מסתובב
+          if (snapshot.connectionState == ConnectionState.waiting && !snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
 
