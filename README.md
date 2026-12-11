@@ -1,17 +1,41 @@
-# post_reader
+# Post Reader – Flutter API Lab
 
-A new Flutter project.
+A Flutter app that reads posts from [JSONPlaceholder](https://jsonplaceholder.typicode.com) and creates a new post with a POST request.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- **GET /posts**: `ApiService.fetchPosts()` with a 10-second timeout and a status-code check
+- **FutureBuilder** with 3 states: loading spinner, error with a Retry button, and the post list
+- **Pull-to-refresh** with `RefreshIndicator`
+- **POST /posts**: `ApiService.createPost()` sends JSON, expects `201`, and shows a SnackBar
+- **Challenge: Ask AI**: asks Gemini a question. The API key is passed at run time and is not stored in the code.
 
-A few resources to get you started if this is your first Flutter project:
+## Run
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+```bash
+flutter pub get
+flutter run -d chrome
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+With the Ask AI screen:
+
+```bash
+flutter run -d chrome --dart-define=AI_API_KEY=your_key_here
+```
+
+## Screenshots
+
+### 1. Loading spinner
+![Loading spinner](screenshots/1_loading_spinner.png)
+
+### 2. Post list
+![Post list](screenshots/2_posts_list.png)
+
+### 3. Created post (SnackBar)
+![Created post #101](screenshots/3_created_post_snackbar.png)
+
+### 4. Ask AI (challenge)
+![Ask AI](screenshots/4_ask_ai.png)
+
+### Bonus: error state with Retry
+![Error with Retry](screenshots/bonus_error_retry.png)
